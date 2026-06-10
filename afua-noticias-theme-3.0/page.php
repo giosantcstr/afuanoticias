@@ -1,0 +1,52 @@
+<?php
+/**
+ * The page template
+ *
+ * @package Afua_Noticias
+ */
+
+get_header();
+?>
+
+<div class="site-content">
+    <div class="container">
+        <?php afua_breadcrumbs(); ?>
+        
+        <div class="content-area full-width">
+            <main id="primary" class="site-main">
+                
+                <?php while ( have_posts() ) : the_post(); ?>
+                
+                <article id="post-<?php the_ID(); ?>" <?php post_class( 'post-wrapper' ); ?>>
+                    
+                    <header class="entry-header">
+                        <h1 class="entry-title"><?php the_title(); ?></h1>
+                    </header>
+                    
+                    <?php if ( has_post_thumbnail() ) : ?>
+                    <div class="post-thumbnail">
+                        <?php the_post_thumbnail( 'afua-manchete' ); ?>
+                    </div>
+                    <?php endif; ?>
+                    
+                    <div class="entry-content">
+                        <?php the_content(); ?>
+                    </div>
+                    
+                </article>
+                
+                <?php
+                if ( comments_open() || get_comments_number() ) :
+                    comments_template();
+                endif;
+                ?>
+                
+                <?php endwhile; ?>
+                
+            </main>
+        </div>
+    </div>
+</div>
+
+<?php
+get_footer();
